@@ -1238,7 +1238,7 @@
         let selections = typeof defaultSelections !== 'undefined' ? {...defaultSelections} : {};
         const STORAGE_KEY = 'xv_geraldine';
         const SESSION_STATE_KEY = 'xv_geraldine_state';
-        try { var _saved = localStorage.getItem(STORAGE_KEY); if (_saved) selections = Object.assign(selections, JSON.parse(_saved)); } catch(e) {}
+        try { var _saved = localStorage.getItem(STORAGE_KEY); if (_saved) selections = Object.assign(selections, JSON.parse(_saved)); Object.keys(selections).forEach(function(k){ if (k.charAt(0) === "_" || !selections[k] || !selections[k].categories) delete selections[k]; }); } catch(e) {}
         window.applySbSelections = function(sb) {
             selections = Object.assign({}, typeof defaultSelections !== 'undefined' ? defaultSelections : {}, sb);
         };
@@ -1588,7 +1588,7 @@
         }
     </script>
     <script src="js/visitas.js?v=1"></script>
-<script src="js/selector-sb-inline.js?v=4"></script>
+<script src="js/selector-sb-inline.js?v=20261207"></script>
 <script src="js/foro7-footer.js?v=1"></script>
 </body>
 </html>
